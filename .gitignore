@@ -1,0 +1,15 @@
+# Бібліотеки (їх качають через npm install, а не через git)
+node_modules/
+dist/
+
+# Секрети (нікому не показуй свій токен!)
+server/.env
+agent/config.json
+
+# Локальні бази даних та логи
+server/data/*.json
+*.log
+
+# Системні файли
+.DS_Store
+Thumbs.db

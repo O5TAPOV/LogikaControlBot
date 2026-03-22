@@ -1,0 +1,33 @@
+LogikaControlBot/
+├── .gitignore               # Ігноруємо node_modules, .env та базу даних
+├── README.md                # Повний опис проєкту та інструкція для спадкоємців
+├── package.json             # Загальні налаштування (якщо треба)
+│
+├── server/                  # --- СЕРВЕРНА ЧАСТИНА ---
+│   ├── src/
+│   │   ├── index.js         # Точка входу: запуск Socket.io та UDP маяка
+│   │   ├── config.js        # Читання .env та базові константи
+│   │   ├── database/
+│   │   │   └── db_manager.js# Логіка роботи з JSON (users.json, pc_map.json)
+│   │   ├── bot/
+│   │   │   ├── index.js     # Ініціалізація Telegraf
+│   │   │   ├── commands.js  # Обробка текстових команд
+│   │   │   ├── keyboards.js # Готові менюшки (Reply/Inline)
+│   │   │   └── scenes/      # Сцени (Додавання адміна, Старт уроку)
+│   │   ├── socket/
+│   │   │   └── controller.js# Обробка подій від Агентів (status, activity)
+│   │   └── services/
+│   │       ├── logger.js    # Запис подій у файли логів
+│   │       └── stats.js     # Обчислення відсотків ігор/навчання
+│   ├── data/                # (Тут зберігаються JSON, в ігнорі)
+│   └── .env                 # Секретні токени (BOT_TOKEN, SECRET_KEY)
+│
+└── agent/                   # --- КЛІЄНТСЬКА ЧАСТИНА ---
+    ├── src/
+    │   ├── agent.js         # Точка входу: пошук сервера та конект
+    │   ├── monitor.js       # Функції зчитування процесів (node-systeminformation)
+    │   ├── ui.js            # Вікно ідентифікації (прізвище учня)
+    │   └── actions.js       # Функції вбивства процесів (fkill) та Wi-Fi
+    ├── config.json          # Секретний ключ та налаштування
+    └── scripts/
+        └── install_service.js # Скрипт для додавання в автозавантаження Win
