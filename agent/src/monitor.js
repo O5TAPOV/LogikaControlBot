@@ -3,9 +3,19 @@ const si = require('systeminformation');
 async function getActiveWindowTitle() {
     try {
         const data = await si.activeWindow();
-        return data.title || "Робочий стіл";
+        
+        // Виведемо в консоль агента, що він реально отримує
+        console.log("Debug data:", data); 
+
+        if (!data || (!data.title && !data.description)) {
+            return "Робочий стіл / Меню";
+        }
+
+        // Повертаємо заголовок вікна або опис програми (напр. "chrome.exe")
+        return data.title || data.description || "Активне вікно без назви";
     } catch (e) {
-        return "Невідоме вікно";
+        console.error("Помилка моніторингу:", e.message);
+        return "Помилка доступу";
     }
 }
 
