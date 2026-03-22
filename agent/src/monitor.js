@@ -1,19 +1,13 @@
-const si = require('systeminformation');
+const activeWin = require('active-win');
 
 async function getActiveWindowTitle() {
     try {
-        // В нових версіях бібліотеки назва функції може бути іншою
-        // або вона повертає проміс, який ми чекаємо
-        const data = await si.activeWindow();
+        const result = await activeWin();
+        if (!result) return "Робочий стіл";
         
-        if (!data) return "Робочий стіл";
-
-        // Повертаємо заголовок вікна, або назву процесу (owner), якщо заголовка немає
-        return data.title || data.owner || data.name || "Невідоме вікно";
+        return `${result.owner.name} — ${result.title}`;
     } catch (e) {
-        // Якщо si.activeWindow реально не існує в цій версії:
-        console.error("❌ Помилка функції si.activeWindow:", e.message);
-        return "Помилка монітора";
+        return "Невідоме вікно";
     }
 }
 
